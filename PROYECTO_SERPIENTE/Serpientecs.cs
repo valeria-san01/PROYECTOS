@@ -11,8 +11,8 @@ public class NodoSegmento
 
     public NodoSegmento(int x, int y)
     {
-        X = y;
-        Y = x;
+        X = x;
+        Y = y;
         Siguiente = null;
         Anterior = null;
     } 
@@ -23,12 +23,15 @@ public class Serpiente
     public NodoSegmento Cabeza;
     public NodoSegmento Cola;
 
+    public int DireccionX = -1;
+    public int DireccionY = 0;
+
     public Serpiente()
     {
         Cabeza = new NodoSegmento(10, 7);
         Cola = Cabeza;
 
-        Avanzar(9, 4, true);
+        Avanzar(9, 7, true);
         Avanzar(8, 7, true);
     }
 
@@ -69,5 +72,22 @@ public class Serpiente
             Cola = anterior;
         }
 
+    }
+
+    public void CambiarDireccion(int x, int y)
+    {
+        if (x == -DireccionX && y == - DireccionY )
+            return;
+
+        DireccionX = x;
+        DireccionY = y;
+    }
+    public void Mover()
+    {
+        int nuevaX = Cabeza.X + DireccionX;
+        int nuevaY = Cabeza.Y + DireccionY;
+
+        if (!Contiene(nuevaX, nuevaY, true))
+            Avanzar(nuevaX, nuevaY, false);
     }
 }
