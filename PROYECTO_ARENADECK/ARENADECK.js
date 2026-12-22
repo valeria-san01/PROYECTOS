@@ -4,9 +4,43 @@ const rl = readline.createInterface({
     output: process.stdout
 });
 
-// =====================================================
-// 1. CLASE CARTA
-// =====================================================
+const ANSI = {
+    reset: "\x1b[0m",
+    rojo: "\x1b[31m",
+    verde: "\x1b[32m",
+    amarillo: "\x1b[33m",
+    cian: "\x1b[36m",
+    negrita: "\x1b[1m"
+};
+
+function pintar(texto, color) {
+    return `${color}${texto}${ANSI.reset}`;
+}
+
+function imprimirTablaCartas(cartas) {
+    const colID = 4;
+    const colNombre = 20;
+    const colCosto = 5;
+    const colTipo = 10;
+    const colPoder = 5;
+    const colRareza = 10;
+
+    console.log(
+        `| ${"ID".padEnd(colID)} | ${"Nombre".padEnd(colNombre)} ` +
+        `| ${"Costo".padEnd(colCosto)} | ${"Tipo".padEnd(colTipo)} ` +
+        `| ${"Poder".padEnd(colPoder)} | ${"Rareza".padEnd(colRareza)} |`
+    );
+
+    for (const carta of cartas) {
+        console.log(
+            `| ${String(carta.id).padEnd(colID)} | ${carta.nombre.padEnd(colNombre)} ` +
+            `| ${String(carta.costo).padEnd(colCosto)} | ${carta.tipo.padEnd(colTipo)} ` +
+            `| ${String(carta.poder).padEnd(colPoder)} | ${carta.rareza.padEnd(colRareza)} |`
+        );
+    }
+}
+
+// clasa carga
 
 class Carta {
     constructor(id, nombre, costo, tipo, poder, rareza) {
@@ -20,38 +54,36 @@ class Carta {
 
     mostrar() {
         console.log(
-            `[${this.id}] ${this.nombre} | ${this.tipo} | `+
-            'Costo: ${this.costo} | Poder: ${this.poder} | ${this.rareza}`
+            `[${this.id}] ${this.nombre} | ${this.tipo} | ` +
+            `Costo: ${this.costo} | Poder: ${this.poder} | ${this.rareza}`
         );
     }
 }
 
-// =====================================================
-// 2. CATÁLOGO OFICIAL
-// =====================================================
+// catalago
 
 function crearCatalogo() {
     return [
-        new Carta(101, "Golpe Rápido", 1, "Ataque", 3, "Común"),
-        new Carta(102, "Escudo de Madera", 1, "Defensa", 4, "Común"),
-        new Carta(103, "Poción Menor", 1, "Curación", 3, "Común"),
-        new Carta(104, "Daga Sombría", 2, "Ataque", 5, "Común"),
-        new Carta(105, "Muralla de Hierro", 2, "Defensa", 6, "Común"),
-        new Carta(106, "Vendaje Táctico", 2, "Curación", 5, "Común"),
-        new Carta(107, "Flecha Ígnea", 3, "Ataque", 7, "Poco Común"),
-        new Carta(108, "Barrera Rúnica", 3, "Defensa", 8, "Poco Común"),
-        new Carta(109, "Elixir Vital", 3, "Curación", 7, "Poco Común"),
-        new Carta(110, "Espada Solar", 4, "Ataque", 9, "Poco Común"),
-        new Carta(111, "Bastión de Acero", 4, "Defensa", 10, "Poco Común"),
-        new Carta(112, "Lanza Eléctrica", 4, "Ataque", 10, "Rara"),
-        new Carta(113, "Bendición Ancestral", 4, "Curación", 9, "Rara"),
-        new Carta(114, "Martillo Sísmico", 5, "Ataque", 12, "Rara"),
-        new Carta(115, "Égida Titánica", 5, "Defensa", 13, "Rara"),
-        new Carta(116, "Tormenta Arcana", 6, "Ataque", 15, "Épica"),
-        new Carta(117, "Renacer Fénix", 6, "Curación", 14, "Épica"),
-        new Carta(118, "Santuario Blindado", 6, "Defensa", 16, "Épica"),
-        new Carta(119, "Meteoro Carmesí", 7, "Ataque", 18, "Legendaria"),
-        new Carta(120, "Juicio del Dragón", 8, "Ataque", 22, "Legendaria")
+        new Carta(101, "Golpe Rapido", 1, "Ataque", 3, "Comun"),
+        new Carta(102, "Escudo de Madera", 1, "Defensa", 4, "Comun"),
+        new Carta(103, "Pocion Menor", 1, "Curacion", 3, "Comun"),
+        new Carta(104, "Daga Sombria", 2, "Ataque", 5, "Comun"),
+        new Carta(105, "Muralla de Hierro", 2, "Defensa", 6, "Comun"),
+        new Carta(106, "Vendaje Tactico", 2, "Curacion", 5, "Comun"),
+        new Carta(107, "Flecha Ignea", 3, "Ataque", 7, "Poco Comun"),
+        new Carta(108, "Barrera Runica", 3, "Defensa", 8, "Poco Comun"),
+        new Carta(109, "Elixir Vital", 3, "Curacion", 7, "Poco Comun"),
+        new Carta(110, "Espada Solar", 4, "Ataque", 9, "Poco Comun"),
+        new Carta(111, "Bastion de Acero", 4, "Defensa", 10, "Poco Comun"),
+        new Carta(112, "Lanza Electrica", 4, "Ataque", 10, "Rara"),
+        new Carta(113, "Bendicion Ancestral", 4, "Curacion", 9, "Rara"),
+        new Carta(114, "Martillo Sismico", 5, "Ataque", 12, "Rara"),
+        new Carta(115, "Egida Titanica", 5, "Defensa", 13, "Rara"),
+        new Carta(116, "Tormenta Arcana", 6, "Ataque", 15, "Epica"),
+        new Carta(117, "Renacer Fenix", 6, "Curacion", 14, "Epica"),
+        new Carta(118, "Santuario Blindado", 6, "Defensa", 16, "Epica"),
+        new Carta(119, "Meteoro Carmesi", 7, "Ataque", 18, "Legendaria"),
+        new Carta(120, "Juicio del Dragon", 8, "Ataque", 22, "Legendaria")
     ];
 }
 
@@ -62,21 +94,23 @@ function normalizar(texto) {
         .replace(/[\u0300-\u036f]/g, "");
 }
 
-// =====================================================
-// 3. ORDENAMIENTO QUICKSORT
-// =====================================================
-
 function quickSort(arreglo, comparar) {
     if (arreglo.length <= 1) {
         return arreglo;
     }
 
-    const pivote = arreglo[arreglo.length - 1];
+    const indicePivote = Math.floor(arreglo.length / 2);
+    const pivote = arreglo[indicePivote];
+
     const menores = [];
     const mayores = [];
 
-    for (let i = 0; i < arreglo.length - 1; i++) {
-        if (comparar(arreglo[i], pivote) <= 0) {
+    for (let i = 0; i < arreglo.length; i++) {
+        if (i === indicePivote) {
+            continue;
+        }
+
+        if (comparar(arreglo[i], pivote) < 0) {
             menores.push(arreglo[i]);
         } else {
             mayores.push(arreglo[i]);
@@ -89,10 +123,6 @@ function quickSort(arreglo, comparar) {
         ...quickSort(mayores, comparar)
     ];
 }
-
-// =====================================================
-// 4. ORDENAMIENTO INSERTIONSORT
-// =====================================================
 
 function insertionSort(arreglo) {
     for (let i = 1; i < arreglo.length; i++) {
@@ -110,10 +140,6 @@ function insertionSort(arreglo) {
     return arreglo;
 }
 
-// =====================================================
-// 5. BÚSQUEDA BINARIA
-// =====================================================
-
 function busquedaBinariaID(catalogo, id) {
     let izquierda = 0;
     let derecha = catalogo.length - 1;
@@ -124,9 +150,7 @@ function busquedaBinariaID(catalogo, id) {
         comparaciones++;
 
         if (catalogo[medio].id === id) {
-            return {
-                carta: catalogo[medio],
-            };
+            return { carta: catalogo[medio], comparaciones };
         }
 
         if (id < catalogo[medio].id) {
@@ -153,9 +177,7 @@ function busquedaBinariaNombre(catalogo, nombre) {
         const nombreMedio = normalizar(catalogo[medio].nombre);
 
         if (nombreMedio === nombre) {
-            return {
-                carta: catalogo[medio],
-            };
+            return { carta: catalogo[medio], comparaciones };
         }
 
         if (nombre < nombreMedio) {
@@ -168,10 +190,6 @@ function busquedaBinariaNombre(catalogo, nombre) {
     return { carta: null, comparaciones };
 }
 
-// =====================================================
-// 6. NODO
-// =====================================================
-
 class Nodo {
     constructor(dato) {
         this.dato = dato;
@@ -179,9 +197,7 @@ class Nodo {
     }
 }
 
-// =====================================================
-// 7. COLA PROPIA PARA ROBAR CARTAS
-// =====================================================
+// nos sirve para probar las cartas 
 
 class Cola {
     constructor() {
@@ -229,9 +245,7 @@ class Cola {
     }
 }
 
-// =====================================================
-// 8. PILA PROPIA PARA DESCARTAR CARTAS
-// =====================================================
+//nos sirve para descartar cartas 
 
 class Pila {
     constructor() {
@@ -263,25 +277,19 @@ class Pila {
     }
 }
 
-// =====================================================
-// 9. MEZCLAR MAZO SIN ORDENAMIENTO NATIVO
-// =====================================================
+// mezclar mazo
 
 function mezclar(arreglo) {
     for (let i = arreglo.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-
         const temporal = arreglo[i];
         arreglo[i] = arreglo[j];
         arreglo[j] = temporal;
     }
-
     return arreglo;
 }
 
-// =====================================================
-// 10. JUGADOR
-// =====================================================
+// tienda
 
 class Jugador {
     constructor(nombre, catalogo) {
@@ -309,13 +317,9 @@ class Jugador {
         const mazo = [];
 
         for (let i = 0; i < idsIniciales.length; i++) {
-            const resultado = busquedaBinariaID(
-                catalogoID,
-                idsIniciales[i]
-            );
-
+            const resultado = busquedaBinariaID(catalogo, idsIniciales[i]);
             if (resultado.carta !== null) {
-                mazo.push(resultado.Carta);
+                mazo.push(resultado.carta);
             }
         }
 
@@ -355,7 +359,6 @@ class Jugador {
         console.log(`${this.nombre}: ¡Reciclando el descarte!`);
 
         const cartas = [];
-
         while (!this.descarte.estaVacia()) {
             cartas.push(this.descarte.desapilar());
         }
@@ -369,15 +372,14 @@ class Jugador {
 
     comenzarTurno() {
         this.turno++;
-
         this.mana = Math.min(10, this.turno);
 
         this.robarHastaCinco();
 
         console.log("\n================================");
-        console.log(`TURNO DE ${this.nombre}`);
-        console.log(`Màná disponible: ${this.mana}`);
-        console.log(`Vìda: ${this.vida} | Escudo: ${this.escudo}`);
+        console.log(pintar(`TURNO DE ${this.nombre}`, ANSI.cian));
+        console.log(`Maná disponible: ${this.mana}`);
+        console.log(`Vida: ${this.vida} | Escudo: ${this.escudo}`);
         console.log("================================");
     }
 
@@ -393,9 +395,7 @@ class Jugador {
             return;
         }
 
-        for (let i = 0; i < this.mano.length; i++) {
-            this.mano[i].mostrar();
-        }
+        imprimirTablaCartas(this.mano);
     }
 
     jugarCarta(id, rival) {
@@ -422,51 +422,40 @@ class Jugador {
 
         this.mana -= carta.costo;
 
-        console.log(`\n${this.nombre} juega: ${carta.nombre})`;
+        console.log(`\n${this.nombre} juega: ${carta.nombre}`);
 
         if (carta.tipo === "Ataque") {
-            console.log(`Ataque de ${carta.poder} puntos!`);
+            console.log(`¡Ataque de ${carta.poder} puntos!`);
 
             let dano = carta.poder;
 
             if (rival.escudo > 0) {
                 const absorbido = Math.min(rival.escudo, dano);
-
                 rival.escudo -= absorbido;
                 dano -= absorbido;
-
                 console.log(`El escudo absorbe ${absorbido} puntos.`);
             }
 
             rival.vida -= dano;
-
             if (rival.vida < 0) {
                 rival.vida = 0;
             }
 
             console.log(`Daño a la vida: ${dano}`);
-        }
-
-        else if (carta.tipo === "Defensa") {
+        } else if (carta.tipo === "Defensa") {
             this.escudo += carta.poder;
             console.log(`Escudo aumentado a ${this.escudo}`);
-        }
-
-        else if (carta.tipo === "Curación") {
+        } else if (carta.tipo === "Curacion") {
             const vidaAnterior = this.vida;
-
             this.vida = Math.min(30, this.vida + carta.poder);
-
-            console.log(
-                Rècuperaste ${this.vida - vidaAnterior} puntos de vida.
-            );
+            console.log(`Recuperaste ${this.vida - vidaAnterior} puntos de vida.`);
         }
 
         this.descartarDeMano(posicion);
         this.descarte.apilar(carta);
 
-        console.log(Vìda de ${this.nombre}: ${this.vida})`;
-        console.log(Vìda de ${rival.nombre}: ${rival.vida})`;
+        console.log(`Vida de ${this.nombre}: ${this.vida}`);
+        console.log(`Vida de ${rival.nombre}: ${rival.vida}`);
 
         return true;
     }
@@ -475,211 +464,178 @@ class Jugador {
         for (let i = posicion; i < this.mano.length - 1; i++) {
             this.mano[i] = this.mano[i + 1];
         }
-
         this.mano.length--;
     }
 }
 
-// =====================================================
-// 11. TIENDA Y CATÁLOGO
-// =====================================================
-
+// tienda
 async function tienda(catalogoID, catalogoNombre) {
     let salir = false;
 
     while (!salir) {
-        console.log("\n========== TIENDA ==========");
-        console.log("1. Mostrar catálogo");
-        console.log("2. Buscar carta por ID");
-        console.log("3. Buscar carta por nombre");
-        console.log("4. Salir de la tienda");
+        console.log("\n================================");
+        console.log(pintar("             TIENDA", ANSI.amarillo));
+        console.log("================================");
+        console.log("[1] Buscar carta por ID");
+        console.log("[2] Buscar carta por nombre");
+        console.log("[3] Mostrar catalogo completo");
+        console.log("[4] Regresar");
 
-        const opcion = await rl.question("Selecciona: ");
+        const opcion = await rl.question("\nIngrese opcion: ");
 
-        switch (opcion) {
-            case "1":
-                console.log("\nCATÁLOGO OFICIAL:");
-
-                for (let i = 0; i < catalogoID.length; i++) {
-                    catalogoID[i].mostrar();
-                }
-                break;
-
-            case "2": {
-                const id = Number(
-                    await rl.question("Escribe el ID: ")
-                );
+        switch (opcion.trim()) {
+            case "1": {
+                const entrada = await rl.question("Ingresa el ID: ");
+                const id = Number(entrada);
 
                 if (!Number.isInteger(id)) {
-                    console.log("ID inválido.");
+                    console.log("Ingresa un ID válido.");
                     break;
                 }
 
-                const resultado = busquedaBinariaID(
-                    catalogoID,
-                );
-
-                console.log(
-                    Còmparaciones realizadas: ${resultado.comparaciones}`
-                );
+                const resultado = busquedaBinariaID(catalogoID, id);
+                console.log(`Comparaciones realizadas: ${resultado.comparaciones}`);
 
                 if (resultado.carta !== null) {
-                    console.log("¡Carta encontrada!");
-                    resultado.carta.mostrar();
+                    console.log("\nCarta encontrada:");
+                    imprimirTablaCartas([resultado.carta]);
                 } else {
-                    console.log("Carta no encontrada.");
+                    console.log("No se encontró una carta con ese ID.");
                 }
-
                 break;
             }
 
-            case "3": {
-                const nombre = await rl.question(
-                    "Escribe el nombre exacto: "
-                );
-
-                const resultado = busquedaBinariaNombre(
-                    catalogoNombre,
-                );
-
-                console.log(
-                    Còmparaciones realizadas: ${resultado.comparaciones}`
-                );
+            case "2": {
+                const nombre = await rl.question("Ingresa el nombre de la carta: ");
+                const resultado = busquedaBinariaNombre(catalogoNombre, nombre);
+                console.log(`Comparaciones realizadas: ${resultado.comparaciones}`);
 
                 if (resultado.carta !== null) {
-                    console.log("¡Carta encontrada!");
-                    resultado.carta.mostrar();
+                    console.log("\nCarta encontrada:");
+                    imprimirTablaCartas([resultado.carta]);
                 } else {
-                    console.log("Carta no encontrada.");
+                    console.log("No se encontró esa carta.");
                 }
-
                 break;
             }
+
+            case "3":
+                console.log("");
+                imprimirTablaCartas(catalogoID);
+                break;
 
             case "4":
                 salir = true;
                 break;
 
             default:
-                console.log("Opción inválida.");
+                console.log("Opción no válida.");
         }
     }
 }
 
-// =====================================================
-// 12. TURNO DEL JUGADOR
-// =====================================================
-
-async function turnoJugador(jugador, bot, catalogoID, catalogoNombre) {
+//turno jugador 
+async function turnoJugador(jugador, rival, catalogoID, catalogoNombre) {
     jugador.comenzarTurno();
 
-    let terminar = false;
+    let terminarTurno = false;
 
-    while (!terminar && jugador.vida > 0 && bot.vida > 0) {
-        console.log("\n--------- ACCIONES ---------");
-        console.log("1. Jugar carta: jugar ID");
-        console.log("2. Mostrar mano: mano");
-        console.log("3. Ordenar mano: ordenar");
-        console.log("4. Abrir tienda: tienda");
-        console.log("5. Terminar turno: fin");
+    while (!terminarTurno && jugador.vida > 0 && rival.vida > 0) {
+        console.log("\n========== MENÚ DEL JUGADOR ==========");
+        console.log("[1] Ver mi mano");
+        console.log("[2] Jugar una carta");
+        console.log("[3] Ordenar mi mano");
+        console.log("[4] Abrir tienda y catalogo");
+        console.log("[5] Terminar turno");
 
-        console.log(`\nManá: ${jugador.mana})`;
-        console.log(Tù vida: ${jugador.vida})`;
-        console.log(Vìda del bot: ${bot.vida})`;
+        console.log(`\nManá disponible: ${jugador.mana}`);
 
-        const accion = await rl.question("\n¿Qué deseas hacer? ");
-        const partes = accion.trim().split(/\s+/);
-        const comando = partes[0].toLowerCase();
+        const opcion = await rl.question("\nIngrese opcion: ");
 
-        switch (comando) {
-            case "jugar": {
-                const id = Number(partes[1]);
+        switch (opcion.trim()) {
+            case "1":
+                jugador.mostrarMano();
+                break;
 
-                if (!Number.isInteger(id)) {
-                    console.log("Escribe: jugar ID");
+            case "2": {
+                jugador.mostrarMano();
+
+                if (jugador.mano.length === 0) {
+                    console.log("No tienes cartas para jugar.");
                     break;
                 }
 
-                jugador.jugarCarta(id, bot);
+                const entrada = await rl.question(
+                    "\nIngresa el ID de la carta que deseas jugar: "
+                );
+                const id = Number(entrada);
+
+                if (!Number.isInteger(id)) {
+                    console.log("Ingresa un ID válido.");
+                    break;
+                }
+
+                jugador.jugarCarta(id, rival);
+
+                if (rival.vida <= 0) {
+                    terminarTurno = true;
+                    console.log(pintar("\n¡Has derrotado al rival!", ANSI.verde));
+                }
                 break;
             }
 
-            case "mano":
-                jugador.mostrarMano();
-                break;
-
-            case "ordenar":
+            case "3":
                 jugador.ordenarMano();
-                console.log("Mano ordenada mediante InsertionSort.");
+                console.log("\nTu mano ha sido ordenada por ID mediante InsertionSort.");
                 jugador.mostrarMano();
                 break;
 
-            case "tienda":
+            case "4":
                 await tienda(catalogoID, catalogoNombre);
                 break;
 
-            case "fin":
-                terminar = true;
+            case "5":
+                terminarTurno = true;
+                console.log("\nHas terminado tu turno.");
                 break;
 
             default:
-                console.log("Comando no reconocido.");
+                console.log("Opción no válida. Intenta nuevamente.");
         }
     }
 }
 
-// =====================================================
-// 13. TURNO DEL BOT
-// =====================================================
+//turno
 
 function turnoBot(bot, jugador) {
     bot.comenzarTurno();
 
     console.log("\nEl bot está pensando...");
 
-    while (bot.mana > 0 && bot.mano.length > 0 &&
-           bot.vida > 0 && jugador.vida > 0) {
-
+    while (bot.mana > 0 && bot.mano.length > 0 && bot.vida > 0 && jugador.vida > 0) {
         let mejorPosicion = -1;
         let mejorPuntuacion = -Infinity;
 
         for (let i = 0; i < bot.mano.length; i++) {
             const carta = bot.mano[i];
-
-            if (carta.costo > bot.mana) {
-                continue;
-            }
+            if (carta.costo > bot.mana) continue;
 
             let puntuacion = 0;
 
             if (carta.tipo === "Ataque") {
                 puntuacion = 10 + carta.poder;
-
-                if (jugador.escudo === 0 &&
-                    carta.poder >= jugador.vida) {
+                if (jugador.escudo === 0 && carta.poder >= jugador.vida) {
                     puntuacion += 100;
-                    }
                 }
-
-            else if (carta.tipo === "Curación") {
+            } else if (carta.tipo === "Curacion") {
                 const vidaFaltante = 30 - bot.vida;
-
                 if (vidaFaltante > 0) {
-                    const curacion = Math.min(
-                        carta.poder,
-                        vidaFaltante
-                );
-
-                puntuacion = 8 + curacion * 2;
-            }
-        }
-
-            else if (carta.tipo === "Defensa") {
-                puntuacion = 5 + carta.poder;
-
-                if (bot.escudo === 0) {
-                    puntuacion += 5;
+                    const curacion = Math.min(carta.poder, vidaFaltante);
+                    puntuacion = 8 + curacion * 2;
                 }
+            } else if (carta.tipo === "Defensa") {
+                puntuacion = 5 + carta.poder;
+                if (bot.escudo === 0) puntuacion += 5;
             }
 
             if (puntuacion > mejorPuntuacion) {
@@ -688,98 +644,43 @@ function turnoBot(bot, jugador) {
             }
         }
 
-        if (mejorPosicion === -1 || mejorPuntuacion <= 0) {
-            break;
-        }
+        if (mejorPosicion === -1 || mejorPuntuacion <= 0) break;
 
-        const id = bot.mano[mejorPosicion].id;
-
-        bot.jugarCarta(id, jugador);
-           }
+        bot.jugarCarta(bot.mano[mejorPosicion].id, jugador);
+    }
 
     console.log("\nEl bot terminó su turno.");
-            }
+}
 
-// =====================================================
-// 14. MOSTRAR ESTADO
-// =====================================================
-
+// vida
 function mostrarEstado(jugador, bot) {
     console.log("\n========== ESTADO ==========");
-    console.log(
-        ${`jugador.nombre}: ${jugador.vida} HP | Escudo: ${jugador.escudo}`
-    );
-    console.log(
-        ${`bot.nombre}: ${bot.vida} HP | Escudo: ${bot.escudo}`
-    );
+    console.log(`${jugador.nombre}: ${jugador.vida} HP | Escudo: ${jugador.escudo}`);
+    console.log(`${bot.nombre}: ${bot.vida} HP | Escudo: ${bot.escudo}`);
     console.log("============================");
 }
 
-// =====================================================
-// 15. JUEGO PRINCIPAL
-// =====================================================
+// juego
 
-async function iniciarJuego() {
-    console.log("\n");
-    console.log("==================================");
-    console.log("          ⚔ ARENA DECK ⚔");
-    console.log("       DUELO TÁCTICO DE CARTAS");
-    console.log("==================================");
-
-    const catalogo = crearCatalogo();
-
-    const catalogoID = quickSort(
-        [...catalogo],
-        (a,b) => a.id - b.id
-    );
-
-    const catalogoNombre = quickSort(
-        [...catalogo],
-        (a, b) => normalizar(a.nombre).localeCompare(
-            normalizar(b.nombre)
-        )
-    );
-
-    console.log("\nCatálogo ordenado mediante QuickSort.");
-    console.log("20 cartas disponibles.");
-
-    const nombre = await rl.question(
-        "\nEscribe tu nombre de jugador: "
-    );
-
-    const jugador = new Jugador(
-        nombre.trim() || "Jugador",
-        catalogoID
-    );
-
+async function jugarDuelo(catalogoID, catalogoNombre) {
+    const nombre = await rl.question("\nEscribe tu nombre de jugador: ");
+    const jugador = new Jugador(nombre.trim() || "Jugador", catalogoID);
     const bot = new Jugador("Bot", catalogoID);
 
     console.log("\n¡Comienza el duelo!");
     console.log("Ambos jugadores comienzan con 30 HP.");
-    console.log("Tu objetivo es reducir la vida del bot a cero.");
-
     mostrarEstado(jugador, bot);
 
     let turno = 0;
 
     while (jugador.vida > 0 && bot.vida > 0) {
         turno++;
+        console.log(`\n\n######## RONDA ${turno} ########`);
 
-        console.log(`\n\n######## RONDA ${turno} ########)`;
-
-        await turnoJugador(
-            jugador,
-            bot,
-            catalogoID,
-            catalogoNombre
-        );
-
-        if (jugador.vida <= 0 || bot.vida <= 0) {
-            break;
-        }
+        await turnoJugador(jugador, bot, catalogoID, catalogoNombre);
+        if (jugador.vida <= 0 || bot.vida <= 0) break;
 
         turnoBot(bot, jugador);
-
         mostrarEstado(jugador, bot);
     }
 
@@ -788,21 +689,61 @@ async function iniciarJuego() {
     console.log("==================================");
 
     if (jugador.vida > 0) {
-        console.log(¡FELICIDADES`${jugador.nombre}!)`;
-        console.log("¡Has derrotado al bot!");
+        console.log(pintar(`¡FELICIDADES ${jugador.nombre}!`, ANSI.verde));
     } else {
-        console.log("El bot ha ganado el duelo.");
-        console.log("¡Inténtalo de nuevo!");
+        console.log(pintar("El bot ha ganado el duelo.", ANSI.rojo));
     }
 
     mostrarEstado(jugador, bot);
+}
+
+async function iniciarJuego() {
+    const catalogo = crearCatalogo();
+    const catalogoID = quickSort([...catalogo], (a, b) => a.id - b.id);
+    const catalogoNombre = quickSort(
+        [...catalogo],
+        (a, b) => normalizar(a.nombre).localeCompare(normalizar(b.nombre))
+    );
+
+    let salir = false;
+
+    while (!salir) {
+        console.log(pintar("========= ARENA DECK =========", ANSI.rojo));
+        console.log("[1] Jugar.");
+        console.log("[2] Catalogo.");
+        console.log("[3] Tienda");
+        console.log("[4] Salir.");
+
+        const opcion = await rl.question("Ingrese opcion: ");
+
+        switch (opcion.trim()) {
+            case "1":
+                await jugarDuelo(catalogoID, catalogoNombre);
+                break;
+
+            case "2":
+                console.log("");
+                imprimirTablaCartas(catalogoID);
+                console.log("");
+                break;
+
+            case "3":
+                await tienda(catalogoID, catalogoNombre);
+                break;
+
+            case "4":
+                salir = true;
+                break;
+
+            default:
+                console.log("Opción no válida.");
+        }
+    }
 
     rl.close();
 }
 
-// =====================================================
-// 16. EJECUCIÓN
-// =====================================================
+//ejecucion
 
 iniciarJuego().catch(error => {
     console.error("Error en el juego:", error);
